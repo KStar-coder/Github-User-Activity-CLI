@@ -63,7 +63,7 @@ For example:
 bash
 
 ```bash
-java -jar target/<your-jar-name>.jar kamranahmedse
+java -jar target/<your-jar-name>.jar KStar-coder   
 ```
 
 Replace `<your-jar-name>` with the name of the jar in your `target/` folder.
@@ -121,9 +121,9 @@ Unauthenticated requests to the GitHub API are limited to 60 per hour per IP add
 
 ## How it works
 
-1. `GithubActivityApplication` implements `CommandLineRunner`, reads the username from the arguments and coordinates the flow.
+1. `UserActivityCliApplication` implements `CommandLineRunner`, reads the username from the arguments and coordinates the flow.
 2. `GithubClient` calls `https://api.github.com/users/<username>/events` using `java.net.http.HttpClient` and parses the JSON response with Jackson.
-3. `ActivityFormatter` converts each event into a human-readable line based on its type.
+3. `OutputFormatter` converts each event into a human-readable line based on its type.
 
 The app runs as a non-web Spring Boot application, so no embedded server is started. This is configured in `application.properties`:
 
